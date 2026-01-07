@@ -40,4 +40,10 @@ Enter it in your address bar and you will have the ability to edit several setti
 
 # Step 5: View Data
 
-Your MiniSpeedCam is now monitoring speeds and uploading data. 
+Your MiniSpeedCam is now monitoring speeds and uploading data.
+
+On the left sidebar, go to **Captures**, this is where your speed and camera capture data is located.
+
+Click on the camera you would like to monitor.
+
+A list of all data is now displayed below. You can also click on the photo to enlarge it and download it.
