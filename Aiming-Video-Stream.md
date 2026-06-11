@@ -29,11 +29,24 @@ A built-in, temporary **MJPEG video stream** from the OV2640 camera, used to **a
 
 ---
 
-## Finding the device's IP address
+## Finding the device
+
+### By IP address
 
 - **Easiest:** the **"Stream URL"** label shows the full address as soon as the stream turns on.
 - The IP is also printed on the USB serial console at boot (`[WIFI] STA ip=...`) and is the same address as the configuration web UI.
 - In **access-point mode** (no WiFi configured yet), connect your phone to the device's AP first; the stream URL will use the AP gateway address (typically `http://192.168.4.1:81/`).
+
+### By name (mDNS / `.local`)
+
+Each device advertises a **unique** mDNS name — `MiniSpeedCam-XXXXXX`, where `XXXXXX` is the last 6 hex digits of its WiFi MAC — so two units can share one network. When the device is on your WiFi (station mode), you can reach it by name without knowing the IP:
+
+- Configuration UI: `http://minispeedcam-XXXXXX.local/`
+- Aiming stream: `http://minispeedcam-XXXXXX.local:81/`
+
+**Finding your unit's `XXXXXX`:** it's the soft-AP SSID shown during setup (`MiniSpeedCam-XXXXXX`), and the hostname listed in your router's client/DHCP table. It equals the last three octets of the device's WiFi MAC address.
+
+> `.local` (mDNS/Bonjour) resolves on most modern phones and computers. If yours can't resolve it, just use the IP address. mDNS applies in station mode (on your network), not during AP setup.
 
 ---
 
