@@ -121,7 +121,9 @@ Your MiniSpeedCam is now measuring speeds and uploading.
 
 - **Aim the camera** with the live video feed — see **[Aiming Video Stream](Aiming-Video-Stream)**.
 - **Tune thresholds** on the **Device** tab: minimum speed (when to start tracking),
-  photo speed (when to take a photo), and proximity/signal settings.
+  photo speed (when to take a photo), and the proximity/signal settings — see
+  **[Device Settings](Device-Settings)** for what every control does and how to
+  calibrate them.
 - **Update firmware** when a new release is available — see **[Firmware Update](Firmware-Update)**.
 
 ---

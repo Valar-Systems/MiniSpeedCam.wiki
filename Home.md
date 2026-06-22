@@ -19,6 +19,7 @@ WiFi, and link it to your account with a claim code.
 | Page | What it covers |
 |------|----------------|
 | **[Setup Guide](Setup-Guide)** | First-time provisioning: WiFi, claim code, viewing your data. |
+| **[Device Settings](Device-Settings)** | Every control on the portal's **Device** tab: units, power-saver, speed thresholds, and the proximity/signal photo triggers. |
 | **[Aiming Video Stream](Aiming-Video-Stream)** | The temporary live camera feed used to aim and mount the device. |
 | **[Firmware Update](Firmware-Update)** | Updating the ESP32 and STM32 firmware over the air from the web portal. |
 | **[Programming Guide](Programming-Guide)** | Building from source and wired flashing (for developers / recovery). |
@@ -33,6 +34,7 @@ The portal has three tabs:
 
 - **Device** — live speed readout, the **Claim Code**, MPH/KPH, power-saver, speed and
   proximity thresholds, the [aiming stream](Aiming-Video-Stream) switch, and
-  [firmware updates](Firmware-Update).
+  [firmware updates](Firmware-Update). Every control is explained in
+  **[Device Settings](Device-Settings)**.
 - **Wifi Settings** — set / clear the WiFi network and password.
 - **Status** — live diagnostics (heap, PSRAM, uptime, WiFi signal, IP, last upload, etc.).
