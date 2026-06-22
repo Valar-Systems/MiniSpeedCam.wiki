@@ -75,6 +75,9 @@ Yes — it's designed to be recoverable:
 
 - The device must be **on your WiFi** (not in setup/AP mode) to check for or download
   updates.
+- Each device reports its current versions to the cloud, so the camera card on
+  minispeedcam.com (**Cameras**) shows the running **Firmware** (e.g. `ESP 1.0.1 ·
+  STM 1.0.2`) — a quick way to confirm an update landed without opening the portal.
 - A version difference in **either** direction counts as an update — that's
   intentional, so a deliberate roll-back to an earlier version is allowed too. You
   approve every install.
