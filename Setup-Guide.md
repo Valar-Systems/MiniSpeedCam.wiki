@@ -1,49 +1,126 @@
-# Step 1: Prerequisites
+# Setup Guide
 
-MiniSpeedCam creates an access point which you will connect directly to. You will then enter your WiFi network and password into the MiniSpeedCam web interface, and the device will automatically connect to your network.
+This guide takes a new MiniSpeedCam from out-of-the-box to uploading data to your
+account. You connect to the device's own WiFi network, hand it your home/network
+WiFi credentials, then **claim** it to your account with a short code the device
+shows you.
 
-You will need a device with WiFi, ideally a laptop, desktop, or tablet. A phone should work but there may be issues with the UI on a small screen.
+> 💡 **What changed:** older units asked you to paste a "Camera ID" during setup.
+> That step is gone. Each device now generates its **own** identity on first boot
+> and shows you a **Claim Code** — you enter that code in the web app to link the
+> device to your account.
 
-# Step 2: Create Account
+---
 
-It's important to create an account before setting up your device. Even if you don't plan to use the minispeedcam.com website in the future, it's best to try it out to understand how the system works. 
+## Step 1 — What you need
 
-Go to [minispeedcam.com](minispeedcam.com) and create an account and sign in.
+- A device with WiFi — a **laptop, desktop, or tablet** is ideal. A phone works, but
+  the configuration UI is cramped on a small screen.
+- Your WiFi network name (SSID) and password.
 
-On the lefthand column, click Cameras
+MiniSpeedCam creates its own temporary WiFi access point for setup. You connect to
+it, enter your network's credentials, and the device then joins your network on its
+own.
 
-Create New Camera
+---
 
-Give the camera a name
+## Step 2 — Create your account
 
-Note the Camera ID and copy it down, you will be disconnecting from the internet and may not have the chance to copy it once WiFi is disconnected.
+Create your account **before** setting up the device, so you have somewhere to link
+it to.
 
-# Step 3: Provision
+1. Go to [minispeedcam.com](https://minispeedcam.com), create an account, and sign in.
+2. In the left sidebar, click **Cameras**.
 
-Using your laptop, computer, phone, or other WiFi-enabled device, search for WiFi networks and connect to MiniSpeedCam.
+Keep this tab open — you'll come back to it in Step 5 with your claim code.
 
-Once connected, use a browser and enter: 192.168.4.1 in the browser address bar.
+---
 
-In the ESPUI, go to WiFi, and enter your WiFi Network, Password, and Camera ID. It's important to enter the Camera ID in this step.
+## Step 3 — Connect to the device
 
-Click save. 
+1. Power on the MiniSpeedCam.
+2. On your laptop/tablet, open the WiFi network list and connect to the device's
+   access point, named **`MiniSpeedCam-XXXXXX`** (the `XXXXXX` is unique to your unit).
+3. Open a browser and go to **`http://192.168.4.1`**.
 
-You will now get disconnected from the device.
+You'll see the device's configuration portal.
 
-# Step 4: Settings
+---
 
-MiniSpeedCam should now be connected to your network, but we do not know what local IP address was assigned to it.
+## Step 4 — Note your Claim Code
 
-Go back to minispeedcam.com -> Cameras -> Local IP. This is the local IP address that was assigned to your device.
+On the **Device** tab, find the field labelled **"Claim Code (enter in the app)"** and
+write down the **6-character code** (letters and numbers, e.g. `K7P2RM`).
 
-Enter it in your address bar and you will have the ability to edit several settings. More info on those coming soon.
+> The claim code is fixed for the life of the device — it's generated once and never
+> changes. The device also prints it on its USB serial console at boot if you ever
+> need to read it again.
 
-# Step 5: View Data
+---
 
-Your MiniSpeedCam is now monitoring speeds and uploading data.
+## Step 5 — Enter your WiFi credentials
 
-On the left sidebar, go to **Captures**, this is where your speed and camera capture data is located.
+1. Switch to the **Wifi Settings** tab.
+2. Enter your **Network** (SSID) and **Password**.
+3. Click **Save Settings**.
 
-Click on the camera you would like to monitor.
+The device reboots, leaves setup mode, and connects to your WiFi. Your laptop will
+drop off the `MiniSpeedCam-XXXXXX` network — reconnect it to your normal WiFi.
 
-A list of all data is now displayed below. You can also click on the photo to enlarge it and download it.
+---
+
+## Step 6 — Claim the device
+
+Back at [minispeedcam.com](https://minispeedcam.com) → **Cameras**:
+
+1. Add a new camera and enter the **Claim Code** from Step 4.
+2. Give the camera a name.
+
+This links the physical device to your account (trust-on-first-use — the first
+device to present that code claims it). The link completes as soon as the device
+makes its first successful upload; on the device portal the claim-code field then
+changes to **"Linked to your account."**
+
+---
+
+## Step 7 — Reach the device on your network
+
+The device no longer uses the `192.168.4.1` setup address once it's on your WiFi.
+To open its portal again (to change settings, aim the camera, or update firmware):
+
+- **By name (easiest):** `http://minispeedcam-XXXXXX.local/` — the same `XXXXXX` as
+  the setup network name. This works on most modern phones and computers via mDNS.
+- **By IP:** the device's local IP is shown for the camera on minispeedcam.com
+  (**Cameras → your camera**). Type that address into your browser.
+
+> If `.local` doesn't resolve on your device, just use the IP address.
+
+---
+
+## Step 8 — View your data
+
+Your MiniSpeedCam is now measuring speeds and uploading.
+
+1. On minispeedcam.com, open **Captures** in the left sidebar.
+2. Select your camera.
+3. Speed and photo captures are listed below. Click a photo to enlarge and download it.
+
+---
+
+## Optional next steps
+
+- **Aim the camera** with the live video feed — see **[Aiming Video Stream](Aiming-Video-Stream)**.
+- **Tune thresholds** on the **Device** tab: minimum speed (when to start tracking),
+  photo speed (when to take a photo), and proximity/signal settings.
+- **Update firmware** when a new release is available — see **[Firmware Update](Firmware-Update)**.
+
+---
+
+## Troubleshooting
+
+| Symptom | Likely cause / fix |
+|---|---|
+| The `MiniSpeedCam-XXXXXX` network appears, then disappears | The device couldn't reach the WiFi you gave it (wrong password, network out of range, antenna issue) and is retrying. Power-cycle it; the setup AP comes back so you can re-enter credentials. |
+| Can't open `192.168.4.1` | Make sure you're connected to the device's `MiniSpeedCam-XXXXXX` network (not your home WiFi) before browsing. |
+| Claim code field never changes to "Linked" | The device hasn't made a successful upload yet. Confirm it's on WiFi (Status tab shows an IP) and that you entered the code on minispeedcam.com. |
+| Can't reach the device after setup | Try the `minispeedcam-XXXXXX.local` name; if that fails, use the local IP from the Cameras page. Confirm your computer is on the same network as the device. |
