@@ -22,6 +22,7 @@ WiFi, and link it to your account with a claim code.
 | **[Device Settings](Device-Settings)** | Every control on the portal's **Device** tab: units, power-saver, speed thresholds, and the proximity/signal photo triggers. |
 | **[Aiming Video Stream](Aiming-Video-Stream)** | The temporary live camera feed used to aim and mount the device. |
 | **[Firmware Update](Firmware-Update)** | Updating the ESP32 and STM32 firmware over the air from the web portal. |
+| **[Home Assistant](Home-Assistant)** | Send captures to a local Home Assistant webhook instead of the cloud. |
 | **[Programming Guide](Programming-Guide)** | Building from source and wired flashing (for developers / recovery). |
 
 ## The device web portal
@@ -36,5 +37,7 @@ The portal has three tabs:
   proximity thresholds, the [aiming stream](Aiming-Video-Stream) switch, and
   [firmware updates](Firmware-Update). Every control is explained in
   **[Device Settings](Device-Settings)**.
-- **Wifi Settings** — set / clear the WiFi network and password.
+- **Wifi Settings** — set / clear the WiFi network and password, and the **Data Server**
+  (API base URL) the device uploads to. Leave the server at its default for normal cloud
+  use, or point it at a local **[Home Assistant](Home-Assistant)** webhook.
 - **Status** — live diagnostics (heap, PSRAM, uptime, WiFi signal, IP, last upload, etc.).
