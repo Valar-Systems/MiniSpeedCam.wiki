@@ -27,6 +27,7 @@ a vehicle and *when* it takes a photo. This page explains each control on it.
 | **Power-Saver Mode** | Drop WiFi when idle to save power. | On |
 | **Minimum Speed** | Speed at which a tracking run starts. | 3 |
 | **Photo Speed** | Speed within a run that triggers a photo. | 10 |
+| **Speed correction** | Cosine correction for angled installs — multiplies every reading. | 1.000 (off) |
 | **Min Signal** | Proximity gate — ignore vehicles farther than this. | 0 (off) |
 | **Photo Signal** | Proximity at which to fire the photo (both directions). | 0 (off) |
 | **Photo Signal FRONT** | Override the fire point for *oncoming* cars only. | 0 (use shared) |
@@ -119,6 +120,25 @@ Set *Photo Speed* at or above *Minimum Speed*. A common setup is a low *Minimum 
 (log everything) and a higher *Photo Speed* (only photograph speeders).
 
 *In the units set by **MPH/KPH**. Default: 10.*
+
+---
+
+## Speed correction (cosine; 1.000 = off)
+
+Compensates for the mounting angle. Doppler radar only measures the part of a car's
+motion aimed straight at the antenna, so a unit that views the road at an angle reads
+every car a little **low** — by a fixed, predictable percentage set by where you mounted
+it. This factor multiplies every speed sample **before** the *Minimum Speed* / *Photo
+Speed* comparisons, so those thresholds are always in **true road speed**.
+
+- **1.000 (default)** — off. Fine whenever the unit points nearly straight down the road
+  (standoff ≥ 11× the lateral offset).
+- Accepts **1.000 – 1.300**; values outside that range are rejected and the previous
+  value is kept.
+
+How big the effect is, how to place the unit so it stays small, and two quick ways to
+measure your factor (a GPS drive-past or a tape measure):
+**[Speed Correction and Placement](Speed-Correction-and-Placement)**.
 
 ---
 
@@ -247,6 +267,7 @@ Full details: **[Firmware Update](Firmware-Update)**.
 | Power-Saver Mode | On | Off keeps the portal always reachable |
 | Minimum Speed | 3 | In the selected units |
 | Photo Speed | 10 | In the selected units |
+| Speed correction | 1.000 (off) | Range 1.000–1.300 — see [Speed Correction and Placement](Speed-Correction-and-Placement) |
 | Min Signal | 0 (off) | Proximity gate disabled |
 | Photo Signal | 0 (off) | Capture at Photo Speed instead |
 | Photo Signal FRONT | 0 | Inherit Photo Signal |

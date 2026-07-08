@@ -20,6 +20,7 @@ WiFi, and link it to your account with a claim code.
 |------|----------------|
 | **[Setup Guide](Setup-Guide)** | First-time provisioning: WiFi, claim code, viewing your data. |
 | **[Device Settings](Device-Settings)** | Every control on the portal's **Device** tab: units, power-saver, speed thresholds, and the proximity/signal photo triggers. |
+| **[Speed Correction and Placement](Speed-Correction-and-Placement)** | Why angled installs read low (cosine error), how to place the unit, and how to calibrate the **Speed correction** factor. |
 | **[Aiming Video Stream](Aiming-Video-Stream)** | The temporary live camera feed used to aim and mount the device. |
 | **[Firmware Update](Firmware-Update)** | Updating the ESP32 and STM32 firmware over the air from the web portal. |
 | **[Home Assistant](Home-Assistant)** | Send captures to a local Home Assistant webhook instead of the cloud. |
