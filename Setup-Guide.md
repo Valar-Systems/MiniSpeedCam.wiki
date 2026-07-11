@@ -86,7 +86,7 @@ This links the physical device to your account (trust-on-first-use — the first
 to present that code claims it). The link completes once the device makes its first
 successful upload; on the device portal the claim-code field then changes to **"Linked
 to your account."** The card also shows live status — **Device ID**, **Last seen**,
-**Signal**, **Uptime**, **Firmware** versions, and diagnostics — so you can confirm the
+**Radar signal**, **Uptime**, **Firmware** versions, and diagnostics — so you can confirm the
 device is reporting in.
 
 ---
@@ -121,7 +121,7 @@ Your MiniSpeedCam is now measuring speeds and uploading.
 
 - **Aim the camera** with the live video feed — see **[Aiming Video Stream](Aiming-Video-Stream)**.
 - **Tune thresholds** on the **Device** tab: minimum speed (when to start tracking),
-  photo speed (when to take a photo), and the proximity/signal settings — see
+  photo speed (when to take a photo), and the radar-signal (proximity) settings — see
   **[Device Settings](Device-Settings)** for what every control does and how to
   calibrate them.
 - **Update firmware** when a new release is available — see **[Firmware Update](Firmware-Update)**.

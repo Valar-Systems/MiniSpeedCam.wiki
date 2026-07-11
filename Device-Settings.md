@@ -28,10 +28,10 @@ a vehicle and *when* it takes a photo. This page explains each control on it.
 | **Minimum Speed** | Speed at which a tracking run starts. | 3 |
 | **Photo Speed** | Speed within a run that triggers a photo. | 10 |
 | **Speed correction** | Cosine correction for angled installs — multiplies every reading. | 1.000 (off) |
-| **Min Signal** | Proximity gate — ignore vehicles farther than this. | 0 (off) |
-| **Photo Signal** | Proximity at which to fire the photo (both directions). | 0 (off) |
-| **Photo Signal FRONT** | Override the fire point for *oncoming* cars only. | 0 (use shared) |
-| **Photo Signal REAR** | Override the fire point for *receding* cars only. | 0 (use shared) |
+| **Min Radar Signal** | Proximity gate — ignore vehicles farther than this. | 0 (off) |
+| **Photo Radar Signal** | Proximity at which to fire the photo (both directions). | 0 (off) |
+| **Photo Radar Signal FRONT** | Override the fire point for *oncoming* cars only. | 0 (use shared) |
+| **Photo Radar Signal REAR** | Override the fire point for *receding* cars only. | 0 (use shared) |
 | **Aiming Stream** | Temporary live video to aim/mount the device. | Off |
 | **Firmware Update** | Check for and install ESP32 / STM32 updates. | — |
 
@@ -44,7 +44,7 @@ units (e.g. `0 MPH`). It updates a few times a second while a vehicle is in view
 sits at `0` when the road is clear. Use it as a quick "is the radar working?" check —
 walk past the unit and watch the number move.
 
-> The same reading also appears on the **Status** tab next to the live **Signal**
+> The same reading also appears on the **Status** tab next to the live **Radar signal**
 > value, which is handy when you're calibrating the proximity thresholds (below).
 
 ---
@@ -142,10 +142,10 @@ measure your factor (a GPS drive-past or a tape measure):
 
 ---
 
-## Proximity / Signal thresholds
+## Radar signal (proximity) thresholds
 
-The next four settings — **Min Signal**, **Photo Signal**, **Photo Signal FRONT**, and
-**Photo Signal REAR** — are an optional, more advanced layer that uses **how close** a
+The next four settings — **Min Radar Signal**, **Photo Radar Signal**, **Photo Radar Signal FRONT**, and
+**Photo Radar Signal REAR** — are an optional, more advanced layer that uses **how close** a
 vehicle is, not just how fast. They all default to `0` (off); with them off the device
 works on speed alone, exactly as described above.
 
@@ -156,29 +156,29 @@ much weaker with distance), so magnitude is effectively a **proximity** signal:
 - **High magnitude → the vehicle is close** (on your road, well framed for the camera).
 - **Low magnitude → the vehicle is far** (e.g. distant cross-traffic on another street).
 
-You can watch this value live: open the **Status** tab and read **"Signal (proximity)"**
+You can watch this value live: open the **Status** tab and read **"Radar signal (proximity)"**
 while traffic passes. That live number is the key to setting all four thresholds — every
 one of them is compared against it.
 
 Two things you can do with proximity:
 
 1. **Reject distant traffic** that's fast enough to trigger but isn't on your road →
-   *Min Signal*.
+   *Min Radar Signal*.
 2. **Time the photo for the best plate framing** instead of just "first frame over Photo
-   Speed" → *Photo Signal* (and the FRONT/REAR refinements).
+   Speed" → *Photo Radar Signal* (and the FRONT/REAR refinements).
 
-### Min Signal (proximity, 0 = off)
+### Min Radar Signal (proximity, 0 = off)
 
 The minimum echo magnitude a vehicle must show to **arm a run at all**. A sample now has
-to be both **fast enough** (≥ Minimum Speed) *and* **close enough** (≥ Min Signal) to
+to be both **fast enough** (≥ Minimum Speed) *and* **close enough** (≥ Min Radar Signal) to
 count. Because distant cross-traffic returns a weak echo even when it's moving fast, this
 gate filters it out.
 
 - **0 (default)** — disabled; no proximity gating.
-- Set it **between** the Signal reading you see for a car on *your* road and the (lower)
+- Set it **between** the Radar signal reading you see for a car on *your* road and the (lower)
   reading for distant traffic you want to ignore.
 
-### Photo Signal (shared / default, 0 = off)
+### Photo Radar Signal (shared / default, 0 = off)
 
 The echo magnitude at which to **fire the photo**. With the unit aimed down the road, an
 **oncoming** car's magnitude **rises** as it approaches and a **receding** car's
@@ -188,8 +188,8 @@ out**.
 
 - **0 (default)** — off; the device falls back to capturing at *Photo Speed* (first frame
   past the speed threshold).
-- Watching the Status **Signal** reading, set it to the value a car shows when it's
-  **best framed for the plate**. Keep it **above Min Signal**.
+- Watching the Status **Radar signal** reading, set it to the value a car shows when it's
+  **best framed for the plate**. Keep it **above Min Radar Signal**.
 - This single value is used for **both** directions unless you override one with FRONT or
   REAR below.
 
@@ -197,22 +197,22 @@ out**.
 > fires a best-effort shot once the echo has fallen to about **70% of that run's peak**
 > (near closest approach), so you don't miss the capture entirely.
 
-### Photo Signal FRONT (oncoming; raise = closer, 0 = use shared)
+### Photo Radar Signal FRONT (oncoming; raise = closer, 0 = use shared)
 
-Overrides *Photo Signal* for **approaching** cars only. A car's **front** reflects
+Overrides *Photo Radar Signal* for **approaching** cars only. A car's **front** reflects
 strongly, so an oncoming car can reach a given magnitude while still fairly far away.
 **Raise** this to **delay** the front-plate shot until the car is closer and better
-framed. Keep it **≥ Min Signal**.
+framed. Keep it **≥ Min Radar Signal**.
 
-- **0 (default)** — inherit the shared *Photo Signal* value.
+- **0 (default)** — inherit the shared *Photo Radar Signal* value.
 
-### Photo Signal REAR (receding; lower = farther, 0 = use shared)
+### Photo Radar Signal REAR (receding; lower = farther, 0 = use shared)
 
-Overrides *Photo Signal* for **receding** cars only. A car's **rear** reflects weakly,
+Overrides *Photo Radar Signal* for **receding** cars only. A car's **rear** reflects weakly,
 and the rear-plate shot usually wants the car a little farther out (not broadside).
 **Lower** this to fire the rear shot **later**, once the receding car has pulled away.
 
-- **0 (default)** — inherit the shared *Photo Signal* value.
+- **0 (default)** — inherit the shared *Photo Radar Signal* value.
 
 > The device records each pass's **direction** (approaching vs. receding) from the shape
 > of its echo over the run and reports it with the capture, so FRONT/REAR are applied to
@@ -222,15 +222,15 @@ and the rear-plate shot usually wants the car a little farther out (not broadsid
 
 1. **Mount the unit** where it will live, aimed down the road. (Use the
    **[Aiming Video Stream](Aiming-Video-Stream)** to point it.)
-2. Open the portal → **Status** tab and watch **"Signal (proximity)."**
-3. As real traffic passes, **note the Signal value**:
-   - at the spot where the **plate is best framed** (this is your *Photo Signal*), and
-   - for any **distant cross-traffic** you want to ignore (your *Min Signal* sits just
+2. Open the portal → **Status** tab and watch **"Radar signal (proximity)."**
+3. As real traffic passes, **note the Radar signal value**:
+   - at the spot where the **plate is best framed** (this is your *Photo Radar Signal*), and
+   - for any **distant cross-traffic** you want to ignore (your *Min Radar Signal* sits just
      above this).
-4. On the **Device** tab, set **Min Signal** above the distant-traffic reading and below
-   the on-road reading; set **Photo Signal** to the well-framed reading.
-5. If front shots fire too early, **raise Photo Signal FRONT**; if rear shots fire too
-   early (car still broadside), **lower Photo Signal REAR**.
+4. On the **Device** tab, set **Min Radar Signal** above the distant-traffic reading and below
+   the on-road reading; set **Photo Radar Signal** to the well-framed reading.
+5. If front shots fire too early, **raise Photo Radar Signal FRONT**; if rear shots fire too
+   early (car still broadside), **lower Photo Radar Signal REAR**.
 6. Each box saves as you type — no Save button needed on this tab. Watch a few real
    passes and nudge the numbers until the captures look right.
 
@@ -268,9 +268,9 @@ Full details: **[Firmware Update](Firmware-Update)**.
 | Minimum Speed | 3 | In the selected units |
 | Photo Speed | 10 | In the selected units |
 | Speed correction | 1.000 (off) | Range 1.000–1.300 — see [Speed Correction and Placement](Speed-Correction-and-Placement) |
-| Min Signal | 0 (off) | Proximity gate disabled |
-| Photo Signal | 0 (off) | Capture at Photo Speed instead |
-| Photo Signal FRONT | 0 | Inherit Photo Signal |
-| Photo Signal REAR | 0 | Inherit Photo Signal |
+| Min Radar Signal | 0 (off) | Proximity gate disabled |
+| Photo Radar Signal | 0 (off) | Capture at Photo Speed instead |
+| Photo Radar Signal FRONT | 0 | Inherit Photo Radar Signal |
+| Photo Radar Signal REAR | 0 | Inherit Photo Radar Signal |
 
 All Device-tab settings save immediately to non-volatile memory and persist across reboots.

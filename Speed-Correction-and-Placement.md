@@ -30,7 +30,7 @@ Between those extremes, the error grows slowly at first and then quickly:
 
 Because the angle is a property of *where you mounted the unit* — not of the car — the error is a fixed percentage for a given installation. That's what makes it correctable: one constant, applied to every reading, set once.
 
-The **Speed correction** field (Device settings, between *Photo speed* and *Min signal*) is that constant. It multiplies every speed sample before anything else uses it, so your *Min speed* and *Photo speed* thresholds are always in **true road speed** — set them to the numbers you actually mean. The value is saved to flash, survives reboots, applies immediately when you hit Save, and works identically in mph and kph. It accepts **1.000 to 1.300**; the reason for those limits is at the bottom of this page.
+The **Speed correction** field (Device settings, between *Photo speed* and *Min radar signal*) is that constant. It multiplies every speed sample before anything else uses it, so your *Min speed* and *Photo speed* thresholds are always in **true road speed** — set them to the numbers you actually mean. The value is saved to flash, survives reboots, applies immediately when you hit Save, and works identically in mph and kph. It accepts **1.000 to 1.300**; the reason for those limits is at the bottom of this page.
 
 ---
 

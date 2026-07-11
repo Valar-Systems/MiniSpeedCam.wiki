@@ -279,7 +279,7 @@ URL to point at a specific environment.)
 | HA log: *"Received message for unregistered webhook"* for `register_device` / `camera` | **Normal** — the device also sends boot-registration and heartbeat POSTs. Ignore them, or define those webhooks (see [device health](#optional-device-health-heartbeat)). |
 | Connection refused / nothing arrives, but URL looks right | The device only uses plain HTTP when the base starts with `http://`. An `https://` base triggers a TLS handshake your local HA won't answer. For local use, keep it `http://`. |
 | Speed value looks doubled/halved | The sensor's `unit_of_measurement` doesn't match the device's **MPH/KPH** setting. The number is whatever the device measures; set the unit to match (see **[Device Settings → MPH/KPH](Device-Settings)**). |
-| `direction` is `unknown` a lot | Direction needs enough echoes / proximity tuning. It's best with the proximity thresholds set — see **[Device Settings → Proximity / Signal](Device-Settings)**. |
+| `direction` is `unknown` a lot | Direction needs enough echoes / proximity tuning. It's best with the proximity thresholds set — see **[Device Settings → Radar signal (proximity)](Device-Settings)**. |
 | Photo never saves (Pattern B) | Check `base64`/`printf` exist in your HA environment, that `/config/www/speedcam` is writable, and add it to `allowlist_external_dirs` if the camera entity warns about the path. Remember only passes over **Photo Speed** include an image. |
 | Captures stopped appearing on minispeedcam.com | Expected — a device sends to one destination. [Revert to the cloud](#reverting-to-the-cloud) to restore cloud uploads. |
 | Portal has no **API Base URL** field | Your firmware predates this feature. Update via **[Firmware Update](Firmware-Update)**. |
